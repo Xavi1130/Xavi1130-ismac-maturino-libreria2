@@ -5,17 +5,16 @@ import com.distribuida.model.Cliente;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import javax.swing.text.html.Option;
 import java.util.List;
 import java.util.Optional;
 
-//aqui se gestiona la logica de negocio
+// Aqui se gestiona la logica de negocio
 
 @Service
 public class ClienteServiceImpl implements ClienteService {
 
 
-    @Autowired //Inyección de dependencias
+    @Autowired  // inyección de dependencias
     private ClienteRepository clienteRepository;
 
 
@@ -40,26 +39,24 @@ public class ClienteServiceImpl implements ClienteService {
     public Cliente update(int id, Cliente clienteNuevo) {
         Cliente clienteExistente = findOne(id);
 
-        if(clienteExistente == null) {
+        if(clienteExistente == null){
             return null;
         }
-        clienteExistente.setCedula(clienteNuevo.getCedula());
-        clienteExistente.setCedula(clienteNuevo.getNombre());
-        clienteExistente.setApellido(clienteNuevo.getApellido());
-        clienteExistente.setApellido(clienteNuevo.getDireccion());
-        clienteExistente.setDireccion(clienteNuevo.getTelefono());
-        clienteExistente.setTelefono(clienteNuevo.getCorreo());
 
+        clienteExistente.setCedula(clienteNuevo.getCedula());
+        clienteExistente.setNombre(clienteNuevo.getNombre());
+        clienteExistente.setApellido(clienteNuevo.getApellido());
+        clienteExistente.setDireccion(clienteNuevo.getDireccion());
+        clienteExistente.setTelefono(clienteNuevo.getTelefono());
+        clienteExistente.setCorreo(clienteNuevo.getCorreo());
 
         return clienteRepository.save(clienteExistente);
     }
 
     @Override
     public void delete(int id) {
-        if (clienteRepository.existsById(id)){
+        if(clienteRepository.existsById(id)){
             clienteRepository.deleteById(id);
-
         }
-
     }
 }

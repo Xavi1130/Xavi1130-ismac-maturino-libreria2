@@ -1,10 +1,10 @@
 package com.distribuida.model;
 
+
 import jakarta.persistence.*;
 
 @Entity
 @Table(name = "cliente")
-
 public class Cliente {
 
     @Id
@@ -24,14 +24,15 @@ public class Cliente {
     @Column(name = "correo")
     private String correo;
 
-    public Cliente(){ }
+    public Cliente() {
+    }
 
-    public Cliente(int idCliente, String cedula, String nombre, String direccion, String apellido, String telefono, String correo) {
+    public Cliente(int idCliente, String cedula, String nombre, String apellido, String direccion, String telefono, String correo) {
         this.idCliente = idCliente;
         this.cedula = cedula;
         this.nombre = nombre;
-        this.direccion = direccion;
         this.apellido = apellido;
+        this.direccion = direccion;
         this.telefono = telefono;
         this.correo = correo;
     }

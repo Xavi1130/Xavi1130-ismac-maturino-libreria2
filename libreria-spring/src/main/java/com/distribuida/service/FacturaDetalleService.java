@@ -15,5 +15,5 @@ public interface FacturaDetalleService {
     public FacturaDetalle update(int id, FacturaDetalle facturaDetalle);
 
     public void delete(int id);
-
+    
 }

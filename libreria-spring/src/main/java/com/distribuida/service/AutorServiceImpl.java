@@ -2,7 +2,6 @@ package com.distribuida.service;
 
 import com.distribuida.dao.AutorRepository;
 import com.distribuida.model.Autor;
-import com.distribuida.model.Factura;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -16,7 +15,7 @@ public class AutorServiceImpl implements AutorService{
     private AutorRepository autorRepository;
 
     @Override
-    public List<Autor> findAll(){
+    public List<Autor> findAll() {
         return autorRepository.findAll();
     }
 
@@ -24,7 +23,6 @@ public class AutorServiceImpl implements AutorService{
     public Autor findOne(int id) {
         Optional<Autor> autor = autorRepository.findById(id);
         return autor.orElse(null);
-
     }
 
     @Override
@@ -35,9 +33,11 @@ public class AutorServiceImpl implements AutorService{
     @Override
     public Autor update(int id, Autor autor) {
         Autor autorExistente = findOne(id);
-        if (autorExistente == null){
-            return null;
+
+        if(autorExistente == null){
+            return  null;
         }
+
         autorExistente.setNombre(autor.getNombre());
         autorExistente.setApellido(autor.getApellido());
         autorExistente.setPais(autor.getPais());
@@ -46,15 +46,12 @@ public class AutorServiceImpl implements AutorService{
         autorExistente.setCorreo(autor.getCorreo());
 
         return autorRepository.save(autorExistente);
-
     }
 
     @Override
-    public Autor delete(int id) {
-        if (autorRepository.existsById(id)){
+    public void delete(int id) {
+        if(autorRepository.existsById(id)){
             autorRepository.deleteById(id);
         }
-        return null;
     }
-
 }

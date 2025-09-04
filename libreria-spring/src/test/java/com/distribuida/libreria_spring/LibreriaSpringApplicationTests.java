@@ -1,10 +1,10 @@
-package com.distribuida.libreria_string;
+package com.distribuida.libreria_spring;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 
 @SpringBootTest
-class LibreriaStringApplicationTests {
+class LibreriaSpringApplicationTests {
 
 	@Test
 	void contextLoads() {

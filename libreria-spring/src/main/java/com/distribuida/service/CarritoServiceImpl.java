@@ -7,11 +7,10 @@ import com.distribuida.dao.LibroRepository;
 import com.distribuida.model.Carrito;
 import com.distribuida.model.CarritoItem;
 import jakarta.transaction.Transactional;
+import org.hibernate.id.enhanced.InitialValueAwareOptimizer;
 import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
-import java.util.ArrayList;
-import java.util.UUID;
 
 
 @Service
@@ -26,10 +25,11 @@ public class CarritoServiceImpl implements CarritoService{
     private static final BigDecimal IVA = new BigDecimal("0.15");
 
     public CarritoServiceImpl(CarritoRepository carritoRepository
-                              , CarritoItemRepository carritoItemRepository
-                              , ClienteRepository clienteRepository
-                              ,LibroRepository libroRepository
-                            ){
+                             , CarritoItemRepository carritoItemRepository
+                             , ClienteRepository clienteRepository
+                             , LibroRepository libroRepository
+                                ){
+
         this.carritoRepository = carritoRepository;
         this.carritoItemRepository = carritoItemRepository;
         this.clienteRepository = clienteRepository;
@@ -37,13 +37,15 @@ public class CarritoServiceImpl implements CarritoService{
 
     }
 
+
     @Override
     @Transactional
     public Carrito getOrCreateByClienteId(int clienteId, String token) {
         var cliente = clienteRepository.findById(clienteId)
                 .orElseThrow(() -> new IllegalArgumentException("Cliente no encontrado"+ clienteId));
+
         var carritoOpt = carritoRepository.findByCliente(cliente);
-        if (carritoOpt.isPresent()) return carritoOpt.get();
+        if(carritoOpt.isPresent()) return carritoOpt.get();
 
         var carrito = new Carrito();
         carrito.setCliente(cliente);
@@ -57,20 +59,20 @@ public class CarritoServiceImpl implements CarritoService{
     @Transactional
     public Carrito addItem(int clienteId, int libroId, int cantidad) {
 
-        if (cantidad <= 0) throw new IllegalArgumentException("Cantidad debe ser > 0");
+        if(cantidad <= 0 ) throw new IllegalArgumentException("Cantidad debe ser > 0");
 
         var carrito = getOrCreateByClienteId(clienteId, null);
         var libro = libroRepository.findById(libroId)
-                .orElseThrow(() -> new IllegalArgumentException("Libro no encontrado: "+ libroId));
+                .orElseThrow(() -> new IllegalArgumentException("Libro no encontrado: " + libroId));
 
         var itemOpt = carritoItemRepository.findByCarritoAndLibro(carrito, libro);
-        if (itemOpt.isPresent()){
-            var item = itemOpt.get();
+        if(itemOpt.isPresent()){
+            var item =itemOpt.get();
             item.setCantidad(item.getCantidad() + cantidad);
             item.setPrecioUnitario(BigDecimal.valueOf(libro.getPrecio()));
             item.calcTotal();
             carritoItemRepository.save(item);
-        }else {
+        } else{
             var item = new CarritoItem();
             item.setCarrito(carrito);
             item.setLibro(libro);
@@ -79,9 +81,6 @@ public class CarritoServiceImpl implements CarritoService{
             item.calcTotal();
             carrito.getItems().add(item);
         }
-
-
-
         carrito.recomputarTotales(IVA);
         return carritoRepository.save(carrito);
     }
@@ -89,15 +88,18 @@ public class CarritoServiceImpl implements CarritoService{
     @Override
     @Transactional
     public Carrito updateItemCantidad(int clienteId, long carritoItemId, int nuevaCantidad) {
-        if (nuevaCantidad < 0) throw new IllegalArgumentException("Cantidad no puede ser negativa");
+        if(nuevaCantidad < 0) throw new IllegalArgumentException("Cantidad no puede ser negativa");
 
         var carrito = getByClienteId(clienteId);
         var item = carritoItemRepository.findById(carritoItemId)
                 .orElseThrow(() -> new IllegalArgumentException("Item no encontrado"+carritoItemId));
-        if (nuevaCantidad == 0){
+        if(!item.getCarrito().getIdCarrito().equals(carrito.getIdCarrito())){
+            throw  new IllegalArgumentException("El item no pertenece al carrito del cliente");
+        }
+        if(nuevaCantidad == 0){
             carrito.getItems().remove(item);
             carritoItemRepository.delete(item);
-        }else {
+        }else{
             item.setCantidad(nuevaCantidad);
             carritoItemRepository.save(item);
         }
@@ -108,22 +110,23 @@ public class CarritoServiceImpl implements CarritoService{
     @Override
     @Transactional
     public void removeItem(int clienteId, long carritoItemId) {
-    updateItemCantidad(clienteId, carritoItemId, 0);
+        updateItemCantidad(clienteId, carritoItemId,0);
     }
 
     @Override
     @Transactional
     public void clear(int clienteId) {
-    var carrito = getByClienteId(clienteId);
-    carrito.getItems().clear();
-    carrito.recomputarTotales(IVA);
-    carritoRepository.save(carrito);
+        var carrito = getByClienteId(clienteId);
+        carrito.getItems().clear();
+        carrito.recomputarTotales(IVA);
+        carritoRepository.save(carrito);
     }
 
     @Override
+    @Transactional
     public Carrito getByClienteId(int clienteId) {
         var cliente = clienteRepository.findById(clienteId)
-                .orElseThrow(() -> new IllegalArgumentException("Cliente no encontrado"+clienteId));
+                .orElseThrow(() -> new IllegalArgumentException("Cliente no encontrado"+ clienteId));
         return carritoRepository.findByCliente(cliente)
                 .orElseGet(() -> {
                     var c = new Carrito();
@@ -135,41 +138,34 @@ public class CarritoServiceImpl implements CarritoService{
     @Override
     @Transactional
     public Carrito getOrCreateByToken(String token) {
-        // Si no se recibe token, se genera uno único
-        if(token == null || token.isEmpty()) {
-            token = UUID.randomUUID().toString();
-        }
-
-        String finalToken = token;
-        return carritoRepository.findByToken(token)
-                .orElseGet(() -> {
-                    var c = new Carrito();
-                    c.setToken(finalToken);
-                    c.setSubtotal(BigDecimal.ZERO);
-                    c.setDescuento(BigDecimal.ZERO);
-                    c.setImpuestos(BigDecimal.ZERO);
-                    c.setTotal(BigDecimal.ZERO);
-                    c.setItems(new ArrayList<>()); // inicializa la lista de items
-                    return carritoRepository.save(c);
-                });
+        if(token == null || token.isBlank())
+            throw new IllegalArgumentException("Token de carrito requerido");
+        return carritoRepository.findByToken(token).orElseGet(() ->{
+            var c = new Carrito();
+            c.setToken(token);
+            c.setSubtotal(BigDecimal.ZERO);
+            c.setDescuento(BigDecimal.ZERO);
+            c.setImpuestos(BigDecimal.ZERO);
+            c.setTotal(BigDecimal.ZERO);
+            return carritoRepository.save(c);
+        });
     }
-
 
     @Override
     @Transactional
     public Carrito addItem(String token, int libroId, int cantidad) {
-        if (cantidad <= 0) throw new IllegalArgumentException("Cantidad debe ser > 0 ");
+        if(cantidad <= 0) throw  new IllegalArgumentException("Cantidad debe ser > 0");
         var carrito = getOrCreateByToken(token);
         var libro = libroRepository.findById(libroId)
-                .orElseThrow(() -> new IllegalArgumentException("Libro no encontrado: "+libroId));
+                .orElseThrow(() -> new IllegalArgumentException("Libro no encontrado: " + libroId));
         var itemOpt = carritoItemRepository.findByCarritoAndLibro(carrito, libro);
-        if (itemOpt.isPresent()) {
+        if(itemOpt.isPresent()){
             var item = itemOpt.get();
             item.setCantidad(item.getCantidad() + cantidad);
             item.setPrecioUnitario(BigDecimal.valueOf(libro.getPrecio()));
             item.calcTotal();
             carritoItemRepository.save(item);
-        }else {
+        }else{
             var item = new CarritoItem();
             item.setCarrito(carrito);
             item.setLibro(libro);
@@ -183,15 +179,16 @@ public class CarritoServiceImpl implements CarritoService{
     }
 
     @Override
+    @Transactional
     public Carrito updateItemCantidad(String token, long carritoItemId, int nuevaCantidad) {
         var carrito = getOrCreateByToken(token);
         var item = carritoItemRepository.findById(carritoItemId)
                 .orElseThrow(() -> new IllegalArgumentException("Item no encontrado: "+ carritoItemId));
 
-        if (nuevaCantidad <= 0 ){
+        if(nuevaCantidad <= 0){
             carrito.getItems().remove(item);
             carritoItemRepository.delete(item);
-        }else {
+        }else{
             item.setCantidad(nuevaCantidad);
             item.calcTotal();
             carritoItemRepository.save(item);
@@ -221,9 +218,8 @@ public class CarritoServiceImpl implements CarritoService{
     @Override
     @Transactional
     public Carrito getByToken(String token) {
-
         return carritoRepository.findByToken(token)
-                .orElseGet(() -> {
+                .orElseGet(()->{
                     var c = new Carrito();
                     c.setToken(token);
                     c.setSubtotal(BigDecimal.ZERO);

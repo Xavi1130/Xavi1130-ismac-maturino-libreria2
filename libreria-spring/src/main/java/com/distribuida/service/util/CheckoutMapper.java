@@ -33,12 +33,14 @@ public class CheckoutMapper {
     }
 
     public static FacturaDetalle construirDetalle(Factura factura, CarritoItem item){
-    FacturaDetalle d = new FacturaDetalle();
-    d.setFactura(factura);
-    d.setLibro(item.getLibro());
-    d.setCantidad(item.getCantidad());
-    d.setSubtotal(item.getTotal().doubleValue());
-    return d;
+        FacturaDetalle d = new FacturaDetalle();
+        d.setFactura(factura);
+        d.setLibro(item.getLibro());
+        d.setCantidad(item.getCantidad());
+        d.setSubtotal(item.getTotal().doubleValue());
+        return d;
     }
+
+
 
 }

@@ -12,7 +12,7 @@ public interface AutorService {
 
     public Autor save(Autor autor);
 
-    public Autor update(int id,Autor autor);
+    public Autor update(int id, Autor autor);
 
-    public Autor delete(int id);
+    public void delete(int id);
 }

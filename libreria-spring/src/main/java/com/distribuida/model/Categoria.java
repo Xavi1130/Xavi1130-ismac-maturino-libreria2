@@ -4,16 +4,14 @@ import jakarta.persistence.*;
 
 @Entity
 @Table(name = "categoria")
-
 public class Categoria {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id_categoria")
     private int idCategoria;
-    @Column(name = "categoria")
+    //@Column(name = "categoria") // si el nombre de mysql coincide con el nombre de java se puede colocar o no esta anotación
     private String categoria;
-    @Column(name = "descripcion")
     private String descripcion;
 
     public Categoria() {

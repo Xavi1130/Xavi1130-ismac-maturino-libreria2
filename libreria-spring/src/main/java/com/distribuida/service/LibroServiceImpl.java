@@ -1,25 +1,20 @@
 package com.distribuida.service;
 
-import com.distribuida.dao.AutorRepository;
-import com.distribuida.dao.CategoriaRepository;
 import com.distribuida.dao.LibroRepository;
-import com.distribuida.model.*;
+import com.distribuida.model.Libro;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+
 import java.util.List;
 import java.util.Optional;
 
-@Service
-public class LibroServiceImpl implements LibroService {
 
-    @Autowired
+@Service  // es un bean de logica de negocio
+public class LibroServiceImpl implements LibroService{
+
+    @Autowired // anotación para INYECCIÓN DE DEPENDENCIAS
     private LibroRepository libroRepository;
 
-    @Autowired
-    private CategoriaRepository categoriaRepository;
-
-    @Autowired
-    private AutorRepository autorRepository;
 
     @Override
     public List<Libro> findAll() {
@@ -28,9 +23,10 @@ public class LibroServiceImpl implements LibroService {
 
     @Override
     public Libro findOne(int id) {
-        Optional<Libro> libro = libroRepository.findById(id);
-        return libro.orElse(null);
 
+        Optional<Libro> libro = libroRepository.findById(id);
+
+        return libro.orElse(null);
     }
 
     @Override
@@ -39,15 +35,14 @@ public class LibroServiceImpl implements LibroService {
     }
 
     @Override
-    public Libro update(int id, int idlibro, Libro libro) {
+    public Libro update(int id, Libro libro) {
+
         Libro libroExistente = findOne(id);
 
-        Optional<Categoria> categoriaExistente = categoriaRepository.findById(id);
-        Optional<Autor> autorExistente = autorRepository.findById(id);
-
-        if (libroExistente == null){
+        if(libroExistente == null){
             return null;
         }
+
         libroExistente.setTitulo(libro.getTitulo());
         libroExistente.setEditorial(libro.getEditorial());
         libroExistente.setNumPaginas(libro.getNumPaginas());
@@ -56,21 +51,22 @@ public class LibroServiceImpl implements LibroService {
         libroExistente.setFechaPublicacion(libro.getFechaPublicacion());
         libroExistente.setDescripcion(libro.getDescripcion());
         libroExistente.setTipoPasta(libro.getTipoPasta());
-        libroExistente.setIsbn(libro.getIsbn());
+        libroExistente.setiSBN(libro.getiSBN());
         libroExistente.setNumEjemplares(libro.getNumEjemplares());
         libroExistente.setPortada(libro.getPortada());
         libroExistente.setPresentacion(libro.getPresentacion());
         libroExistente.setPrecio(libro.getPrecio());
-        libroExistente.setCategoria(categoriaExistente.orElse(null));
-        libroExistente.setAutor((autorExistente.orElse(null)));
+        libroExistente.setCategoria(libro.getCategoria());
+        libroExistente.setAutor(libro.getAutor());
+
 
         return libroRepository.save(libroExistente);
     }
 
     @Override
     public void delete(int id) {
-    if (libroRepository.existsById(id)){
-        libroRepository.deleteById(id);
-    }
+        if(libroRepository.existsById(id)){
+            libroRepository.deleteById(id);
+        }
     }
 }

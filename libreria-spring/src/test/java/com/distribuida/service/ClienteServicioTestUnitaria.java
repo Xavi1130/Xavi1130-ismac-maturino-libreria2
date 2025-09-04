@@ -11,11 +11,12 @@ import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.util.List;
 import java.util.Optional;
+
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
-public class ClienteServicioTestUnitarias {
+public class ClienteServicioTestUnitaria {
 
     @Mock
     private ClienteRepository clienteRepository;
@@ -29,12 +30,12 @@ public class ClienteServicioTestUnitarias {
     public void setUp(){
         cliente = new Cliente();
         cliente.setIdCliente(1);
-        cliente.setCedula("1789362024");
-        cliente.setNombre("Marco");
-        cliente.setApellido("Solis");
-        cliente.setDireccion("Av. lejos mejor");
-        cliente.setTelefono("0974147896");
-        cliente.setCorreo("marcosolis@gmail.com");
+        cliente.setCedula("1701234567");
+        cliente.setNombre("Juan");
+        cliente.setApellido("Taipe");
+        cliente.setDireccion("Av. por ahi.");
+        cliente.setTelefono("0987654321");
+        cliente.setCorreo("jtaipe@correo.com");
     }
 
     @Test
@@ -42,9 +43,8 @@ public class ClienteServicioTestUnitarias {
         when(clienteRepository.findAll()).thenReturn(List.of(cliente));
         List<Cliente> clientes = clienteService.findAll();
         assertNotNull(clientes);
-        assertEquals(1, clientes.size());
+        assertEquals(1,clientes.size());
         verify(clienteRepository, times(1)).findAll();
-
     }
 
     @Test
@@ -52,7 +52,7 @@ public class ClienteServicioTestUnitarias {
         when(clienteRepository.findById(1)).thenReturn(Optional.of(cliente));
         Cliente cliente = clienteService.findOne(1);
         assertNotNull(cliente);
-        assertEquals("Marco", cliente.getNombre());
+        assertEquals("Juan", cliente.getNombre());
 
     }
 
@@ -66,37 +66,37 @@ public class ClienteServicioTestUnitarias {
     @Test
     public void testSave(){
         when(clienteRepository.save(cliente)).thenReturn(cliente);
-        Cliente cliente1 = clienteService.save((cliente));
+        Cliente cliente1 = clienteService.save(cliente);
         assertNotNull(cliente1);
-        assertEquals("Marco", cliente1.getNombre());
+        assertEquals("Juan", cliente1.getNombre());
     }
 
     @Test
     public void testUpdateExistente(){
         Cliente clienteActualizado = new Cliente();
 
-        clienteActualizado.setCedula("1745963201");
-        clienteActualizado.setNombre("Antonio");
-        clienteActualizado.setApellido("Valencia");
-        clienteActualizado.setDireccion("Av. mas lejos");
-        clienteActualizado.setTelefono("0987643012");
-        clienteActualizado.setCorreo("antoniov25@gmail.com");
+        clienteActualizado.setCedula("1701234222");
+        clienteActualizado.setNombre("Juan2");
+        clienteActualizado.setApellido("Taipe2");
+        clienteActualizado.setDireccion("Av. 2222");
+        clienteActualizado.setTelefono("0222222222");
+        clienteActualizado.setCorreo("jtaipe22@correo.com");
 
         when(clienteRepository.findById(1)).thenReturn(Optional.of(cliente));
         when(clienteRepository.save(any())).thenReturn(clienteActualizado);
         Cliente clienteResultado = clienteService.update(1, clienteActualizado);
         assertNotNull(clienteResultado);
-        assertEquals("Antonio", clienteResultado.getNombre());
-        verify(clienteRepository, times(1)).save(cliente);
+        assertEquals("Juan2", clienteResultado.getNombre());
+        verify(clienteRepository,times(1)).save(cliente);
     }
 
     @Test
     public void testUpdateNoExistente(){
         Cliente clienteNuevo = new Cliente();
         when(clienteRepository.findById(2)).thenReturn(Optional.empty());
-        Cliente clienteResultado = clienteService.update(2, clienteNuevo);
+        Cliente clienteResultado = clienteService.update(2,clienteNuevo);
         assertNull(clienteResultado);
-        verify(clienteRepository, never()).save(any());    //never() == times(0)
+        verify(clienteRepository, never()).save(any());   // never() == times(0)
     }
 
     @Test
@@ -110,7 +110,7 @@ public class ClienteServicioTestUnitarias {
     public void testDeleteNoExistente(){
         when(clienteRepository.existsById(2)).thenReturn(false);
         clienteService.delete(2);
-        verify(clienteRepository, never()).deleteById(anyInt());
+        verify(clienteRepository,never()).deleteById(anyInt());
     }
-
 }
+

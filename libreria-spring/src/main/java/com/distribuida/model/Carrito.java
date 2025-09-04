@@ -1,6 +1,5 @@
 package com.distribuida.model;
 
-
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
@@ -11,75 +10,71 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
-@JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
+@JsonIgnoreProperties({"hiberanteLazyInitializer","handler"})
 @Entity
 @Table(name = "carrito")
 public class Carrito {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "id_carrito")
+    @Column(name="id_carrito")
     private Long idCarrito;
 
     @ManyToOne(optional = true, fetch = FetchType.LAZY)
     @JoinColumn(name = "id_cliente")
     private Cliente cliente;
 
-    @Column(name = "token", unique = true)
+    @Column(name="token", unique = true)
     private String token;
 
     @JsonManagedReference
     @OneToMany(mappedBy = "carrito", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
     private List<CarritoItem> items = new ArrayList<>();
 
-    @Column(name = "subtotal", precision = 12, scale = 2)
+    @Column(name="subtotal", precision = 12, scale = 2)
     private BigDecimal subtotal = BigDecimal.ZERO;
 
-    @Column(name = "descuento", precision = 12, scale = 2)
+    @Column(name="descuento", precision = 12, scale = 2)
     private BigDecimal descuento = BigDecimal.ZERO;
 
-    @Column(name = "impuestos", precision = 12, scale = 2)
+    @Column(name="impuestos", precision = 12, scale = 2)
     private BigDecimal impuestos = BigDecimal.ZERO;
 
-    @Column(name = "total", precision = 12, scale = 2)
+    @Column(name="total", precision = 12, scale = 2)
     private BigDecimal total = BigDecimal.ZERO;
 
-    @Column(name = "actualizado_en", nullable = false, insertable = false, updatable = false)
+    @Column(name="actualizado_en", nullable = false, insertable = false, updatable = false)
     private LocalDateTime actualizadoEn;
-
 
     public void recomputarTotales(BigDecimal tasaIva){
         subtotal = items.stream().map(it -> {
             BigDecimal pu = it.getPrecioUnitario() != null ? it.getPrecioUnitario() : BigDecimal.ZERO;
-            int cant = it.getCantidad() != null ? it.getCantidad() : 0;
+            int cant  = it.getCantidad() != null ? it.getCantidad() : 0 ;
             BigDecimal tot = it.getTotal();
             return (tot != null ? tot : pu.multiply(BigDecimal.valueOf(cant)));
         }).reduce(BigDecimal.ZERO, BigDecimal::add);
 
-        if (descuento == null) descuento = BigDecimal.ZERO;
+        if(descuento == null) descuento = BigDecimal.ZERO;
 
         BigDecimal base = subtotal.subtract(descuento);
-        if (base.signum() < 0) base = BigDecimal.ZERO;
 
+        if(base.signum() < 0) base = BigDecimal.ZERO;
 
-        impuestos = base.multiply(tasaIva != null ? tasaIva : BigDecimal.ZERO )
+        impuestos = base.multiply(tasaIva != null ? tasaIva : BigDecimal.ZERO)
                 .setScale(2, RoundingMode.HALF_UP);
 
         total = base.add(impuestos).setScale(2, RoundingMode.HALF_UP);
         actualizadoEn = java.time.LocalDateTime.now();
-
     }
 
     public void recomprobacionTotalesCompat(){
         if(subtotal == null) subtotal = BigDecimal.ZERO;
-        if (descuento == null) descuento = BigDecimal.ZERO;
-        if (impuestos == null) impuestos = BigDecimal.ZERO;
-        if (total == null) total = BigDecimal.ZERO;
+        if(descuento == null) descuento = BigDecimal.ZERO;
+        if(impuestos == null) impuestos = BigDecimal.ZERO;
+        if(total == null) total = BigDecimal.ZERO;
     }
 
-    // getters an setters
-
-
+    // getters and setters
     public Long getIdCarrito() {
         return idCarrito;
     }

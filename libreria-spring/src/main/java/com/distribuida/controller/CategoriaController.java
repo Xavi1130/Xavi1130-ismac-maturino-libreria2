@@ -9,8 +9,9 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("/categorias")
+@RequestMapping("/api/categorias")
 public class CategoriaController {
+
 
     @Autowired
     private CategoriaService categoriaService;
@@ -24,7 +25,7 @@ public class CategoriaController {
     @GetMapping("/{id}")
     public ResponseEntity<Categoria> findOne(@PathVariable int id){
         Categoria categoria = categoriaService.findOne(id);
-        if (categoria == null){
+        if(categoria == null){
             return ResponseEntity.notFound().build();
         }
         return ResponseEntity.ok(categoria);
@@ -32,17 +33,17 @@ public class CategoriaController {
 
     @PostMapping
     public ResponseEntity<Categoria> save(@RequestBody Categoria categoria){
-        Categoria categoriaNuevo = categoriaService.save(categoria);
-        return ResponseEntity.ok(categoriaNuevo);
+        Categoria categoria1 = categoriaService.save(categoria);
+        return ResponseEntity.ok(categoria1);
     }
 
     @PutMapping("/{id}")
     public ResponseEntity<Categoria> update(@PathVariable int id, @RequestBody Categoria categoria){
-        Categoria categoriaActualizado = categoriaService.update(id, categoria);
-        if (categoriaActualizado == null){
+        Categoria categoria1 = categoriaService.update(id,categoria);
+        if(categoria1 == null){
             return ResponseEntity.notFound().build();
         }
-        return ResponseEntity.ok(categoriaActualizado);
+        return ResponseEntity.ok(categoria1);
     }
 
     @DeleteMapping("/{id}")
@@ -52,3 +53,5 @@ public class CategoriaController {
     }
 
 }
+
+

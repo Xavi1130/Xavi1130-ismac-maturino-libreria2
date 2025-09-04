@@ -11,7 +11,8 @@ import java.util.List;
 import java.util.Optional;
 
 @Service
-public class FacturaServiceImpl implements  FacturaService{
+public class FacturaServiceImpl implements FacturaService {
+
     @Autowired
     private FacturaRepository facturaRepository;
 
@@ -35,15 +36,16 @@ public class FacturaServiceImpl implements  FacturaService{
     }
 
     @Override
-    public Factura update(int id, int idCliente, Factura factura) {
+    public Factura update(int id,int idCliente, Factura factura) {
         Factura facturaExistente = findOne(id);
 
         Optional<Cliente> clienteExistente = clienteRepository.findById(idCliente);
 
-        if (facturaExistente == null){
-            return null;
+        if(facturaExistente == null){
+            return  null;
         }
-        facturaExistente.setNumFactura((factura.getNumFactura()));
+
+        facturaExistente.setNumFactura(factura.getNumFactura());
         facturaExistente.setFecha(factura.getFecha());
         facturaExistente.setTotalNeto(factura.getTotalNeto());
         facturaExistente.setIva(factura.getIva());
@@ -55,7 +57,7 @@ public class FacturaServiceImpl implements  FacturaService{
 
     @Override
     public void delete(int id) {
-        if (facturaRepository.existsById(id)){
+        if(facturaRepository.existsById(id)){
             facturaRepository.deleteById(id);
         }
     }

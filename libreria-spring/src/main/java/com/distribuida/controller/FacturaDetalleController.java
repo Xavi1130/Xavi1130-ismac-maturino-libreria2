@@ -1,6 +1,5 @@
 package com.distribuida.controller;
 
-import com.distribuida.model.Factura;
 import com.distribuida.model.FacturaDetalle;
 import com.distribuida.service.FacturaDetalleService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -10,8 +9,9 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("FacturaDetalle")
+@RequestMapping("/api/facturadetalles")
 public class FacturaDetalleController {
+
 
     @Autowired
     private FacturaDetalleService facturaDetalleService;
@@ -25,7 +25,7 @@ public class FacturaDetalleController {
     @GetMapping("/{id}")
     public ResponseEntity<FacturaDetalle> findOne(@PathVariable int id){
         FacturaDetalle facturaDetalle = facturaDetalleService.findOne(id);
-        if (facturaDetalle == null){
+        if(facturaDetalle == null){
             return ResponseEntity.notFound().build();
         }
         return ResponseEntity.ok(facturaDetalle);
@@ -33,23 +33,25 @@ public class FacturaDetalleController {
 
     @PostMapping
     public ResponseEntity<FacturaDetalle> save(@RequestBody FacturaDetalle facturaDetalle){
-        FacturaDetalle facturaDetalleNueva = facturaDetalleService.save(facturaDetalle);
-        return ResponseEntity.ok(facturaDetalleNueva);
+        FacturaDetalle facturaDetalle1 = facturaDetalleService.save(facturaDetalle);
+        return ResponseEntity.ok(facturaDetalle1);
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<FacturaDetalle> update(@PathVariable int id, @RequestBody FacturaDetalle facturaDetalle) {
-        FacturaDetalle facturaDetalleActualizada = facturaDetalleService.update(id, facturaDetalle);
-        if (facturaDetalleActualizada == null) {
+    public ResponseEntity<FacturaDetalle> update(@PathVariable int id, @RequestBody FacturaDetalle facturaDetalle){
+        FacturaDetalle facturaDetalle1 = facturaDetalleService.update(id,facturaDetalle);
+        if(facturaDetalle1 == null){
             return ResponseEntity.notFound().build();
         }
-        return ResponseEntity.ok(facturaDetalleActualizada);
+        return ResponseEntity.ok(facturaDetalle1);
     }
-
 
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> delete(@PathVariable int id){
         facturaDetalleService.delete(id);
         return ResponseEntity.noContent().build();
     }
+
 }
+
+

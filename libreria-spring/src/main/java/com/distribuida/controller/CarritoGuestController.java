@@ -6,7 +6,6 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.Map;
-import java.util.UUID;
 
 @RestController
 @RequestMapping("/api/guest/cart")
@@ -19,14 +18,9 @@ public class CarritoGuestController {
     }
 
     @PostMapping
-    public ResponseEntity<Carrito> createOrGet(@RequestParam(required = false) String token){
-        // Si no se recibe token, se genera uno único
-        if(token == null || token.isEmpty()) {
-            token = UUID.randomUUID().toString();
-        }
+    public ResponseEntity<Carrito> createOrGet(@RequestParam String token){
         return ResponseEntity.ok(carritoService.getOrCreateByToken(token));
     }
-
 
     @GetMapping
     public ResponseEntity<Carrito> get(@RequestParam String token){
@@ -42,9 +36,9 @@ public class CarritoGuestController {
 
     @PutMapping("/items/{carritoItemId}")
     public ResponseEntity<Carrito> update(@RequestParam String token,
-                                          @PathVariable long carritoItemId,
-                                          @RequestBody Map<String, Integer> body
-    ){
+                                        @PathVariable long carritoItemId,
+                                        @RequestBody Map<String, Integer> body
+                                    ){
         int cantidad = body.getOrDefault("cantidad", 0);
         return ResponseEntity.ok(carritoService.updateItemCantidad(token, carritoItemId, cantidad));
     }
@@ -60,4 +54,7 @@ public class CarritoGuestController {
         carritoService.clearByToken(token);
         return ResponseEntity.noContent().build();
     }
+
+
+
 }

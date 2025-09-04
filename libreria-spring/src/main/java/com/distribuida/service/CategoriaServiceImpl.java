@@ -9,11 +9,10 @@ import java.util.List;
 import java.util.Optional;
 
 @Service
-public class CategoriaServiceImpl implements CategoriaService {
+public class CategoriaServiceImpl implements CategoriaService{
 
     @Autowired
     private CategoriaRepository categoriaRepository;
-
 
     @Override
     public List<Categoria> findAll() {
@@ -34,21 +33,21 @@ public class CategoriaServiceImpl implements CategoriaService {
     @Override
     public Categoria update(int id, Categoria categoria) {
         Categoria categoriaExistente = findOne(id);
-        if (categoriaExistente == null){
-            return null;
+
+        if(categoriaExistente == null){
+            return  null;
         }
+
         categoriaExistente.setCategoria(categoria.getCategoria());
         categoriaExistente.setDescripcion(categoria.getDescripcion());
 
         return categoriaRepository.save(categoriaExistente);
-
     }
 
     @Override
-    public Categoria delete(int id) {
-        if (categoriaRepository.existsById(id)){
+    public void delete(int id) {
+        if(categoriaRepository.existsById(id)){
             categoriaRepository.deleteById(id);
         }
-        return null;
     }
 }

@@ -17,7 +17,7 @@ import static org.mockito.Mockito.*;
 public class ClienteControllerTestUnitaria {
 
     @InjectMocks
-    private clienteController clienteController;
+    private ClienteController clienteController;
 
     @Mock
     private ClienteService clienteService;
@@ -31,12 +31,12 @@ public class ClienteControllerTestUnitaria {
         cliente = new Cliente();
 
         cliente.setIdCliente(1);
-        cliente.setCedula("1765891235");
-        cliente.setNombre("Marco");
-        cliente.setApellido("Guacapiña");
-        cliente.setDireccion("Chuspiacu");
-        cliente.setTelefono("0914789562");
-        cliente.setCorreo("guacapinamarco@gmail.com");
+        cliente.setCedula("1701234567");
+        cliente.setNombre("Juan");
+        cliente.setApellido("Taipe");
+        cliente.setDireccion("Av. por ahi.");
+        cliente.setTelefono("0987654321");
+        cliente.setCorreo("jtaipe@correo.com");
     }
 
     @Test
@@ -44,7 +44,7 @@ public class ClienteControllerTestUnitaria {
         when(clienteService.findAll()).thenReturn(List.of(cliente));
         ResponseEntity<List<Cliente>> respuesta = clienteController.findAll();
         assertEquals(200, respuesta.getStatusCodeValue());
-        assertEquals(1, respuesta.getBody().size());
+        assertEquals(1,respuesta.getBody().size());
         verify(clienteService, times(1)).findAll();
     }
 
@@ -53,7 +53,7 @@ public class ClienteControllerTestUnitaria {
     public void testFindOneExistente(){
         when(clienteService.findOne(1)).thenReturn(cliente);
         ResponseEntity<Cliente> respuesta = clienteController.findOne(1);
-        assertEquals(200, respuesta.getStatusCodeValue());
+        assertEquals(200,respuesta.getStatusCodeValue());
         assertEquals(cliente.getNombre(),respuesta.getBody().getNombre());
     }
 
@@ -70,19 +70,19 @@ public class ClienteControllerTestUnitaria {
         when(clienteService.save(any(Cliente.class))).thenReturn(cliente);
         ResponseEntity<Cliente> respuesta = clienteController.save(cliente);
         assertEquals(200, respuesta.getStatusCodeValue());
-        assertEquals("Marco", respuesta.getBody().getNombre());
+        assertEquals("Juan", respuesta.getBody().getNombre());
     }
 
     @Test
     public void testUpdateExistente(){
-        when(clienteService.update(eq(1), any(Cliente.class))).thenReturn(cliente);
-        ResponseEntity<Cliente> respuesta = clienteController.update(1, cliente);
+        when(clienteService.update(eq(1),any(Cliente.class))).thenReturn(cliente);
+        ResponseEntity<Cliente> respuesta = clienteController.update(1,cliente);
         assertEquals(200, respuesta.getStatusCodeValue());
     }
 
     @Test
     public void testUpdateNoExistente(){
-        when(clienteService.update(eq(2), any(Cliente.class))).thenReturn(null);
+        when(clienteService.update(eq(2),any(Cliente.class))).thenReturn(null);
         ResponseEntity<Cliente> respuesta = clienteController.update(2, cliente);
         assertEquals(404, respuesta.getStatusCodeValue());
     }

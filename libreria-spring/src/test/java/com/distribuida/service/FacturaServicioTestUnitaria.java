@@ -12,8 +12,6 @@ import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
 import org.mockito.junit.jupiter.MockitoExtension;
 
-
-import java.lang.reflect.Array;
 import java.util.Arrays;
 import java.util.Date;
 import java.util.List;
@@ -44,10 +42,9 @@ public class FacturaServicioTestUnitaria {
     @BeforeEach
     public void setUp(){
         MockitoAnnotations.openMocks(this);
-        cliente = new Cliente(1, "1789456301","Marco", "Av lejos mejor", "Guacapiña", "0978562031","MARCOG@GMAIL.COM");
+        cliente = new Cliente(1, "1701234567","Juan","Taipe","Av. por ahi.", "0987654321","jtaipe@correo.com");
 
-        factura = new Factura(1, "FAC-001", new Date(), 100.00, 15.00, 115.00, cliente);
-
+        factura = new Factura(1, "FAC-0001", new Date(), 100.00, 15.00, 115.00, cliente);
     }
 
     @Test
@@ -57,14 +54,16 @@ public class FacturaServicioTestUnitaria {
         assertNotNull(facturas);
         assertEquals(1, facturas.size());
         verify(facturaRepository, times(1)).findAll();
+
     }
 
     @Test
     public void testFindOne(){
-        when(facturaRepository.findById(1)).thenReturn(Optional.of((factura)));
-        Factura factura = facturaService.findOne(1);
-        assertEquals("FAC-001", factura.getNumFactura());
-        verify(facturaRepository, times(1)).findById(1);
+        when(facturaRepository.findById(1)).thenReturn(Optional.of(factura));
+        Factura factura =facturaService.findOne(1);
+        assertNotNull(factura);
+        assertEquals("FAC-0001",factura.getNumFactura());
+        verify(facturaRepository,times(1)).findById(1);
 
     }
 
@@ -73,29 +72,29 @@ public class FacturaServicioTestUnitaria {
         when(facturaRepository.save(factura)).thenReturn(factura);
         Factura factura1 = facturaService.save(factura);
         assertNotNull(factura1);
-        assertEquals("FAC-001", factura.getNumFactura());
-        verify(facturaRepository, times(1)).save(factura);
+        assertEquals("FAC-0001",factura.getNumFactura());
+        verify(facturaRepository,times(1)).save(factura);
     }
 
     @Test
     public void update(){
-        Factura facturaActualizada = new Factura(1, "FAC-002", new Date(), 200.00, 30.00, 230.00, cliente);
+        Factura facturaActualizada = new Factura(1, "FAC-0002", new Date(),200.00,30.00,230.00, cliente);
         when(facturaRepository.findById(1)).thenReturn(Optional.of(factura));
         when(facturaRepository.save(any(Factura.class))).thenReturn(facturaActualizada);
         when(clienteRepository.findById(1)).thenReturn(Optional.of(cliente));
-        Factura factura1 = facturaService.update(1, 1,facturaActualizada);
+        Factura factura1 = facturaService.update(1,1,facturaActualizada);
         assertNotNull(factura1);
-        assertEquals("FAC-002", factura1.getNumFactura());
+        assertEquals("FAC-0002", factura1.getNumFactura());
         assertEquals(230.00, factura1.getTotal());
         verify(facturaRepository).save(any(Factura.class));
     }
+
 
     @Test
     public void testDelete(){
         when(facturaRepository.existsById(1)).thenReturn(false);
         facturaService.delete(1);
-        verify(facturaRepository, times(0)).deleteById(1);
+        verify(facturaRepository,times(0)).deleteById(1);
     }
-
 
 }

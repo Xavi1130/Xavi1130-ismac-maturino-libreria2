@@ -1,6 +1,5 @@
 package com.distribuida.service;
 
-import com.distribuida.model.Factura;
 import com.distribuida.model.Libro;
 
 import java.util.List;
@@ -13,7 +12,8 @@ public interface LibroService {
 
     public Libro save(Libro libro);
 
-    public Libro update(int id, int idlibro, Libro libro);
+    public Libro update(int id, Libro libro);
 
     public void delete(int id);
+    
 }
