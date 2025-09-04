@@ -1,17 +1,19 @@
 package com.distribuida.controller;
 
+
 import com.distribuida.model.Libro;
 import com.distribuida.service.LibroService;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
+@Slf4j
 @RestController
-@RequestMapping("/api/libros")
+@RequestMapping("/libros")
 public class LibroController {
-
 
     @Autowired
     private LibroService libroService;
@@ -25,7 +27,7 @@ public class LibroController {
     @GetMapping("/{id}")
     public ResponseEntity<Libro> findOne(@PathVariable int id){
         Libro libro = libroService.findOne(id);
-        if(libro == null){
+        if (libro == null){
             return ResponseEntity.notFound().build();
         }
         return ResponseEntity.ok(libro);
@@ -33,17 +35,17 @@ public class LibroController {
 
     @PostMapping
     public ResponseEntity<Libro> save(@RequestBody Libro libro){
-        Libro libro1 = libroService.save(libro);
-        return ResponseEntity.ok(libro1);
+        Libro libroNuevo = libroService.save(libro);
+        return ResponseEntity.ok(libroNuevo);
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Libro> update(@PathVariable int id, @RequestBody Libro Libro){
-        Libro libro1 = libroService.update(id,Libro);
-        if(libro1 == null){
+    public ResponseEntity<Libro> update(@PathVariable int id, @RequestBody Libro libro){
+        Libro libroActualizado = libroService.update(id, id, libro);
+        if (libroActualizado == null){
             return ResponseEntity.notFound().build();
         }
-        return ResponseEntity.ok(libro1);
+        return ResponseEntity.ok(libroActualizado);
     }
 
     @DeleteMapping("/{id}")
@@ -53,5 +55,3 @@ public class LibroController {
     }
 
 }
-
-

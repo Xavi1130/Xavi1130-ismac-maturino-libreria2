@@ -1,36 +1,36 @@
 package com.distribuida.model;
 
-
 import jakarta.persistence.*;
 
 @Entity
-@Table(name="factura_detalle")
+@Table(name = "factura_detalle")
 public class FacturaDetalle {
-
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id_factura_detalle")
     private int idFacturaDetalle;
+    @Column(name = "cantidad")
     private int cantidad;
+    @Column(name = "subtotal")
     private Double subtotal;
-        // inyección de dependencias
-    @ManyToOne
-    @JoinColumn(name = "id_factura")
-    private Factura factura;
+    // Inyeccion dependencias
     @ManyToOne
     @JoinColumn(name = "id_libro")
     private Libro libro;
+    @ManyToOne
+    @JoinColumn(name = "id_factura")
+    private Factura factura;
 
     public FacturaDetalle() {
     }
 
-    public FacturaDetalle(int idFacturaDetalle, int cantidad, Double subtotal, Factura factura, Libro libro) {
+    public FacturaDetalle(int idFacturaDetalle, int cantidad, Double subtotal, Libro libro, Factura factura) {
         this.idFacturaDetalle = idFacturaDetalle;
         this.cantidad = cantidad;
         this.subtotal = subtotal;
-        this.factura = factura;
         this.libro = libro;
+        this.factura = factura;
     }
 
     public int getIdFacturaDetalle() {
@@ -57,14 +57,6 @@ public class FacturaDetalle {
         this.subtotal = subtotal;
     }
 
-    public Factura getFactura() {
-        return factura;
-    }
-
-    public void setFactura(Factura factura) {
-        this.factura = factura;
-    }
-
     public Libro getLibro() {
         return libro;
     }
@@ -73,14 +65,23 @@ public class FacturaDetalle {
         this.libro = libro;
     }
 
+    public Factura getFactura() {
+        return factura;
+    }
+
+    public void setFactura(Factura factura) {
+        this.factura = factura;
+    }
+
+
     @Override
     public String toString() {
         return "FacturaDetalle{" +
                 "idFacturaDetalle=" + idFacturaDetalle +
                 ", cantidad=" + cantidad +
                 ", subtotal=" + subtotal +
-                ", factura=" + factura +
                 ", libro=" + libro +
+                ", factura=" + factura +
                 '}';
     }
 }

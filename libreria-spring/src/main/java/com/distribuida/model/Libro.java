@@ -12,30 +12,34 @@ public class Libro {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id_libro")
     private int idLibro;
+    @Column(name = "titulo")
     private String titulo;
+    @Column(name = "editorial")
     private String editorial;
     @Column(name = "num_paginas")
     private int numPaginas;
+    @Column(name = "edicion")
     private String edicion;
+    @Column(name = "idioma")
     private String idioma;
     @Column(name = "fecha_publicacion")
     private Date fechaPublicacion;
+    @Column(name = "descripcion")
     private String descripcion;
     @Column(name = "tipo_pasta")
     private String tipoPasta;
     @Column(name = "ISBN")
-    private String iSBN;
+    private String isbn;
     @Column(name = "num_ejemplares")
     private int numEjemplares;
+    @Column(name = "portada")
     private String portada;
+    @Column(name = "presentacion")
     private String presentacion;
     private Double precio;
-        // inyección de dependencias
-
     @ManyToOne
     @JoinColumn(name = "id_categoria")
     private Categoria categoria;
-
     @ManyToOne
     @JoinColumn(name = "id_autor")
     private Autor autor;
@@ -43,8 +47,8 @@ public class Libro {
     public Libro() {
     }
 
-    public Libro(int idLibro, String titulo, String editorial, int numPaginas, String edicion, String idioma, Date fechaPublicacion, String descripcion, String tipoPasta, String iSBN, int numEjemplares, String portada, String presentacion, Double precio, Categoria categoria, Autor autor) {
-        this.idLibro = idLibro;
+    public Libro(int idLibro, String titulo, String editorial, int numPaginas, String edicion, String idioma, Date fechaPublicacion, String descripcion, String tipoPasta, String isbn, int numEjemplares, String portada, String presentacion, Double precio, Categoria categoria, Autor autor) {
+        this.idLibro = 5;
         this.titulo = titulo;
         this.editorial = editorial;
         this.numPaginas = numPaginas;
@@ -53,7 +57,7 @@ public class Libro {
         this.fechaPublicacion = fechaPublicacion;
         this.descripcion = descripcion;
         this.tipoPasta = tipoPasta;
-        this.iSBN = iSBN;
+        this.isbn = isbn;
         this.numEjemplares = numEjemplares;
         this.portada = portada;
         this.presentacion = presentacion;
@@ -134,12 +138,12 @@ public class Libro {
         this.tipoPasta = tipoPasta;
     }
 
-    public String getiSBN() {
-        return iSBN;
+    public String getIsbn() {
+        return isbn;
     }
 
-    public void setiSBN(String iSBN) {
-        this.iSBN = iSBN;
+    public void setIsbn(String isbn) {
+        this.isbn = isbn;
     }
 
     public int getNumEjemplares() {
@@ -202,7 +206,7 @@ public class Libro {
                 ", fechaPublicacion=" + fechaPublicacion +
                 ", descripcion='" + descripcion + '\'' +
                 ", tipoPasta='" + tipoPasta + '\'' +
-                ", iSBN='" + iSBN + '\'' +
+                ", isbn='" + isbn + '\'' +
                 ", numEjemplares=" + numEjemplares +
                 ", portada='" + portada + '\'' +
                 ", presentacion='" + presentacion + '\'' +

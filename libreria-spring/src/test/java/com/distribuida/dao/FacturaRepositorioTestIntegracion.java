@@ -30,13 +30,10 @@ public class FacturaRepositorioTestIntegracion {
     @Test
     public void findAll(){
         List<Factura> facturas = facturaRepository.findAll();
-
         assertNotNull(facturas);
-
         for (Factura item: facturas){
             System.out.println(item.toString());
         }
-
     }
 
     @Test
@@ -44,7 +41,6 @@ public class FacturaRepositorioTestIntegracion {
         Optional<Factura> factura = facturaRepository.findById(1);
         assertTrue(factura.isPresent());
         System.out.println(factura.toString());
-
     }
 
     @Test
@@ -63,37 +59,42 @@ public class FacturaRepositorioTestIntegracion {
         factura.setTotal(115.00);
         factura.setCliente(cliente.orElse(null));
 
-        Factura facturaGuardada =facturaRepository.save(factura);
+
+        Factura facturaGuardada = facturaRepository.save(factura);
         assertEquals(115.00, facturaGuardada.getTotal());
+
     }
 
     @Test
     public void update(){
-        Optional<Factura> facturaExistente = facturaRepository.findById(87);
+
+        Optional<Factura> facturExistente = facturaRepository.findById(88);
 
         Optional<Cliente> cliente = clienteRepository.findById(2);
 
         assertTrue(cliente.isPresent());
 
-        facturaExistente.orElse(null).setNumFactura("FAC-0100");
-        facturaExistente.orElse(null).setFecha(new Date());
-        facturaExistente.orElse(null).setTotalNeto(200.00);
-        facturaExistente.orElse(null).setIva(30.00);
-        facturaExistente.orElse(null).setTotal(230.00);
-        facturaExistente.orElse(null).setCliente(cliente.orElse(null));
+        facturExistente.orElse(null).setNumFactura("FAC-0100");
+        facturExistente.orElse(null).setFecha(new Date());
+        facturExistente.orElse(null).setTotalNeto(200.00);
+        facturExistente.orElse(null).setIva(30.00);
+        facturExistente.orElse(null).setTotal(230.00);
+        facturExistente.orElse(null).setCliente(cliente.orElse(null));
 
-        Factura facturaActualizada = facturaRepository.save(facturaExistente.orElse(null));
-
+        Factura facturaActualizada = facturaRepository.save(facturExistente.orElse(null));
         assertEquals(230.00, facturaActualizada.getTotal());
+
+
     }
 
     @Test
     public void delete(){
-        if(facturaRepository.existsById(87)){
+        if (facturaRepository.existsById(87)){
             facturaRepository.deleteById(87);
             Optional<Factura> facturaEliminada = facturaRepository.findById(87);
             assertFalse(facturaEliminada.isPresent());
         }
     }
+
 
 }

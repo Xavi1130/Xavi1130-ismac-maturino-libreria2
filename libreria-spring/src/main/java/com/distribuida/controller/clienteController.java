@@ -1,6 +1,5 @@
 package com.distribuida.controller;
 
-
 import com.distribuida.model.Cliente;
 import com.distribuida.service.ClienteService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -11,7 +10,8 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/clientes")
-public class ClienteController {
+public class clienteController {
+
 
     @Autowired
     private ClienteService clienteService;
@@ -23,10 +23,10 @@ public class ClienteController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<Cliente>  findOne(@PathVariable int id){
+    public ResponseEntity<Cliente> findOne(@PathVariable int id){
         Cliente cliente = clienteService.findOne(id);
-        if(cliente == null){
-            return  ResponseEntity.notFound().build();
+        if (cliente == null){
+            return ResponseEntity.notFound().build();
         }
         return ResponseEntity.ok(cliente);
     }
@@ -34,13 +34,13 @@ public class ClienteController {
     @PostMapping
     public ResponseEntity<Cliente> save(@RequestBody Cliente cliente){
         Cliente clienteNuevo = clienteService.save(cliente);
-        return ResponseEntity.ok(clienteNuevo);
+        return  ResponseEntity.ok(clienteNuevo);
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Cliente> update(@PathVariable int id, @RequestBody Cliente cliente){
-        Cliente clienteActualizado = clienteService.update(id,cliente);
-        if(clienteActualizado == null){
+    public ResponseEntity<Cliente> update(@PathVariable int id, @RequestBody Cliente cliente ){
+        Cliente clienteActualizado = clienteService.update(id, cliente);
+        if (clienteActualizado == null){
             return ResponseEntity.notFound().build();
         }
         return ResponseEntity.ok(clienteActualizado);

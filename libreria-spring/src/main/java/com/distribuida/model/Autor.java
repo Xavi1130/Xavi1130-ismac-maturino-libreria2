@@ -5,6 +5,7 @@ import jakarta.persistence.*;
 
 @Entity
 @Table(name = "autor")
+
 public class Autor {
 
     @Id
@@ -19,10 +20,11 @@ public class Autor {
     private String pais;
     @Column(name = "direccion")
     private String direccion;
-    @Column(name = "telefono")
+    @Column (name = "telefono")
     private String telefono;
-    @Column(name = "correo")
+    @Column (name = "correo")
     private String correo;
+
 
     public Autor() {
     }
@@ -92,6 +94,7 @@ public class Autor {
     public void setCorreo(String correo) {
         this.correo = correo;
     }
+
 
     @Override
     public String toString() {

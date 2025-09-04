@@ -1,6 +1,5 @@
 package com.distribuida.controller;
 
-import com.distribuida.model.Cliente;
 import com.distribuida.model.Factura;
 import com.distribuida.service.FacturaService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -25,7 +24,7 @@ public class FacturaController {
     @GetMapping("/{id}")
     public ResponseEntity<Factura> findOne(@PathVariable int id){
         Factura factura = facturaService.findOne(id);
-        if(factura == null){
+        if (factura == null){
             return ResponseEntity.notFound().build();
         }
         return ResponseEntity.ok(factura);
@@ -38,9 +37,9 @@ public class FacturaController {
     }
 
     @PutMapping("/{id}/{idCliente}")
-    public ResponseEntity<Factura> update(@PathVariable int id, @PathVariable int idCliente, @RequestBody Factura factura){
+    public ResponseEntity<Factura> update(@PathVariable int id,@PathVariable int idCliente, @RequestBody Factura factura){
         Factura facturaActualizada = facturaService.update(id, idCliente, factura);
-        if(facturaActualizada == null){
+        if (facturaActualizada == null){
             return ResponseEntity.notFound().build();
         }
         return ResponseEntity.ok(facturaActualizada);
@@ -52,6 +51,5 @@ public class FacturaController {
         return ResponseEntity.noContent().build();
     }
 
-    
 
 }
